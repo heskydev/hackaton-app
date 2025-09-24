@@ -4,16 +4,20 @@ import com.google.gson.annotations.SerializedName
 import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.POST
+import java.time.Instant
 
 data class Event(
-    @SerializedName("name")
     val name: String,
-    @SerializedName("tag")
+    @SerializedName("tagId")
     val mac: String,
-    @SerializedName("battery")
     val battery: Int,
     @SerializedName("signalStrenth")
-    val rssi: Int)
+    val rssi: Int,
+    @SerializedName("timestamp")
+    val timestamp: Instant,
+    @SerializedName("readerId")
+    val readerId: Int = 1,
+)
 
 data class EventResponse(
     @SerializedName("success")
